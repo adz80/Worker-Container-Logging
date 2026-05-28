@@ -1,0 +1,22 @@
+{
+  "name": "worker-container-logging",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker with Container that logs every 3 seconds",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail",
+    "logs-json": "wrangler tail --format=json",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^4.95.0"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.5"
+  }
+}

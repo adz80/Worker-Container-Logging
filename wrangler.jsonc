@@ -1,0 +1,51 @@
+{
+  "name": "worker-container-logging",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-05-27",
+  
+  // Container Configuration
+  "containers": [
+    {
+      "class_name": "LoggingContainer",
+      "image": "./container-app/Dockerfile",
+      "max_instances": 20,
+      "rollout_active_grace_period": 300,
+      "rollout_step_percentage": [100],
+      "ssh": {
+        "enabled": true
+      }
+    }
+  ],
+  
+  // Durable Object Binding
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LOGGING_CONTAINER",
+        "class_name": "LoggingContainer"
+      }
+    ]
+  },
+  
+  // Observability Configuration
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "invocation_logs": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      // optional sampling rate (recommended for high-traffic workloads)
+      "head_sampling_rate": 0.05
+    }
+  },
+  
+  // Migration for Container
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["LoggingContainer"]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "container-logging-app",
+  "version": "1.0.0",
+  "description": "Simple container app that logs every 3 seconds",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
